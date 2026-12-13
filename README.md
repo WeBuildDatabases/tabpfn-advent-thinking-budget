@@ -2,7 +2,7 @@
 
 **In progress.** Last updated 13 Dec 2026. Final results by 29 Dec 2026.
 
-TabPFN-4 has a "Thinking" switch: the model spends extra time searching for a better fit on your table, at one of several effort levels. This repo measures what each level costs and whether the extra compute buys better forecasts, on real tables. Entry for the Prior Labs Advent of TabPFN, door "TabPFN-4 Thinking".
+TabPFN-4 has a "Thinking" switch: the model spends extra time searching for a better fit on your table, at one of several effort levels. This repo measures what each level costs and whether the extra compute buys better forecasts, on real tables. Entry for the Prior Labs Advent of TabPFN, door "TabPFN-4 Thinking". It is a separate project from our White Christmas entry: there, snow was the subject (a scaling study); here, snow is just one of the test tables, and the question is what Thinking costs against what it gains.
 
 **[Results page](https://webuilddatabases.github.io/tabpfn-advent-thinking-budget/)** (also in [`docs/`](docs/), opens straight from disk)
 
@@ -57,7 +57,7 @@ SECOM (UCI, CC BY 4.0): save these two files as `data/secom.data` and `data/seco
 - https://raw.githubusercontent.com/makinarocks/awesome-industrial-machine-datasets/master/archive/semicon/secom/raw/secom.data.txt
 - https://raw.githubusercontent.com/makinarocks/awesome-industrial-machine-datasets/master/archive/semicon/secom/raw/secom_labels.data.txt
 
-The snow scripts reuse the data pipeline from our first entry, [will_it_snow_for_the_holidays_2026-](https://github.com/WeBuildDatabases/will_it_snow_for_the_holidays_2026-). Build its features there (`src/download.py`, then `src/build_features.py`), then run the scripts from that repo's root, for example `python ../tabpfn-advent-thinking-budget/scripts/snow_stale.py --model lightgbm`. Results are appended to this repo's `results/` folder; set `THINKING_RESULTS` to write somewhere else.
+The snow scripts reuse the data pipeline from our first entry, [will_it_snow_for_the_holidays_2026-](https://github.com/WeBuildDatabases/will_it_snow_for_the_holidays_2026-). Check out commit `507d20f` of that repo, so the features match ours, and build them there (`src/download.py`, then `src/build_features.py`), then run the scripts from that repo's root, for example `python ../tabpfn-advent-thinking-budget/scripts/snow_stale.py --model lightgbm`. Results are appended to this repo's `results/` folder; set `THINKING_RESULTS` to write somewhere else.
 
 ## Results files
 
@@ -70,6 +70,6 @@ The snow scripts reuse the data pipeline from our first entry, [will_it_snow_for
 
 ## Data
 
-Snow: NOAA GHCN-Daily. Chip yield: SECOM, UCI Machine Learning Repository (CC BY 4.0).
+Snow: NOAA GHCN-Daily, public at https://noaa-ghcn-pds.s3.amazonaws.com (fetched by that repo's `src/download.py`). Chip yield: SECOM, UCI Machine Learning Repository (CC BY 4.0).
 
 Code licensed under the Apache License 2.0 (see `LICENSE`). Fonts in `docs/` are Libre Caslon Text and Pinyon Script, both under the SIL Open Font License.
