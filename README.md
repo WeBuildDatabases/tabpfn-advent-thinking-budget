@@ -72,4 +72,4 @@ The snow scripts reuse the data pipeline from our first entry, [will_it_snow_for
 
 Snow: NOAA GHCN-Daily. Chip yield: SECOM, UCI Machine Learning Repository (CC BY 4.0).
 
-MIT licensed. Fonts in `docs/` are Libre Caslon Text and Pinyon Script, both under the SIL Open Font License.
+Code licensed under the Apache License 2.0 (see `LICENSE`). Fonts in `docs/` are Libre Caslon Text and Pinyon Script, both under the SIL Open Font License.
