@@ -1,0 +1,5 @@
+data/
+results/preds/
+*.parquet
+__pycache__/
+.env

@@ -1,0 +1,18 @@
+{
+ "off": {
+  "fit_s": 2.8,
+  "pred_s": 1.8,
+  "fit_credits": 0,
+  "pred_credits": 12000,
+  "auc": 0.7595,
+  "logloss": 0.215
+ },
+ "micro": {
+  "fit_s": 130.0,
+  "pred_s": 16.6,
+  "fit_credits": 80793,
+  "pred_credits": 13243,
+  "auc": 0.7476,
+  "logloss": 0.2196
+ }
+}
