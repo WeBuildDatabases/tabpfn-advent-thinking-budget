@@ -30,6 +30,26 @@ def station_ci(diff: np.ndarray, ids: np.ndarray, rng: np.random.Generator) -> l
     return [float(x) for x in np.percentile(means, [2.5, 97.5])]
 
 
+def diamonds(rng: np.random.Generator) -> dict:
+    """Diamond prices: average miss in dollars per run, and each Thinking run against plain on the same stones."""
+    runs = pd.read_json(os.path.join(ROOT, "diamonds.jsonl"), lines=True)
+    out: dict = {"runs": json.loads(runs.to_json(orient="records")), "thinking_vs_plain": []}
+    print("\nDiamond prices: average miss in dollars (mae), time and credits\n",
+          runs[["effort", "seed", "mae", "rmse", "fit_s", "fit_credits", "pred_credits"]].round(2).to_string(index=False), "\n")
+    for _, r in runs[~runs.effort.isin(["off", "lightgbm"])].iterrows():
+        plain, think = (pd.read_parquet(os.path.join(PREDS, f"diamonds_{e}_s{r.seed}.parquet")) for e in ("off", r.effort))
+        miss_plain, miss_think = np.abs(plain.pred - plain.y).to_numpy(), np.abs(think.pred - think.y).to_numpy()
+        diff = miss_think - miss_plain
+        boot = diff[rng.integers(0, len(diff), (4000, len(diff)))].mean(axis=1)
+        row = {"effort": r.effort, "seed": int(r.seed), "thinking_minus_plain_dollars": float(diff.mean()),
+               "ci95": [float(np.percentile(boot, 2.5)), float(np.percentile(boot, 97.5))],
+               "share_of_stones_thinking_closer": float((diff < 0).mean()),
+               "extra_credits_per_stone": float((r.fit_credits + r.pred_credits - 12000) / len(diff))}
+        out["thinking_vs_plain"].append(row)
+        print(f"  {r.effort} split {r.seed}: " + ", ".join(f"{k}={v if not isinstance(v, float) else round(v, 3)}" for k, v in row.items() if k not in ("effort", "seed")))
+    return out
+
+
 def main() -> None:
     out: dict = {}
     runs = pd.read_json(os.path.join(ROOT, "snow_stale.jsonl"), lines=True, convert_dates=False)
@@ -81,6 +101,8 @@ def main() -> None:
     plain = runs[(runs.model == "tabpfn4_r21") & (runs.lag == 0) & runs.date.isin(THINK_DATES)][["date", "model", "secs", "credits", "brier"]]
     out["snow_cost_table"] = {"thinking": think.to_dict("records"), "plain": plain.to_dict("records")}
     print("Snow cost and score\n", plain.to_string(index=False), "\n", think.to_string(index=False))
+
+    out["diamonds"] = diamonds(rng)
 
     json.dump(out, open(os.path.join(ROOT, "summary.json"), "w"), indent=1)
 
