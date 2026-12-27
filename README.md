@@ -10,7 +10,7 @@ TabPFN-4 is a model that reads a table of past examples and predicts new rows. W
 
 We paid for seven Thinking runs on three real tables. **None was clearly worth its price.**
 
-> **Marzipan's rule of thumb.** Turn Thinking on only when three things are true. The job is big. A 1% better answer is worth real money. A five-minute trial has beaten the plain model twice on your own data. Otherwise leave it off. And don't buy a longer run until the five-minute one wins.
+> **Marzipan's rule of thumb.** Turn Thinking on only when three things are true. The job is big. A 1% better answer is worth real money. A five-minute trial has beaten the plain model twice on your own data. Otherwise leave it off. Don't buy a longer run until the five-minute one wins.
 
 Three things we found:
 
