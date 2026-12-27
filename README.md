@@ -6,7 +6,7 @@ Entry for the Prior Labs Advent of TabPFN, door "TabPFN-4 Thinking". Final resul
 
 ## The answer, in plain words
 
-TabPFN-4 is a model that reads a table of past examples and predicts new rows. With **Thinking** on, it spends extra minutes searching for a better way to read your table before it answers, and you pay for those minutes in credits.
+TabPFN-4 is a model that reads a table of past examples and predicts new rows. With **Thinking** on it spends extra minutes looking for a better way to read your table. You pay for those minutes in credits.
 
 We paid for seven Thinking runs on three real tables. **None was clearly worth its price.**
 
@@ -14,13 +14,13 @@ We paid for seven Thinking runs on three real tables. **None was clearly worth i
 
 Three things we found:
 
-1. **The price is a flat ticket.** Five minutes of Thinking ("micro") costs up to 247,200 credits whether the table has 1,500 rows or 230,000. A plain run on a small table costs 12,000. So Thinking made a small job 8 to 23 times dearer, and our big snow job 3.5 times dearer.
-2. **The gain was 1% at best.** One run came out about 1% better than plain, three were ties, three were about 2% worse.
-3. **Five minutes is enough.** We bought a one-hour run on snow and a 15-minute run on diamonds. Both stopped early, both cost 2 to 4 times the five-minute run, and neither gave better answers. The one-hour run's forecasts were identical to the five-minute run's.
+1. **The price is a flat ticket.** Five minutes of Thinking costs up to 247,200 credits on a 1,500-row table and on a 230,000-row table. A plain run on a small table costs 12,000. Thinking made our small jobs 8 to 23 times dearer. It made our big snow job 3.5 times dearer.
+2. **The gain was 1% at best.** One run was about 1% better than plain. Three were ties. Three were about 2% worse.
+3. **Five minutes is enough.** We bought a one-hour run on snow and a 15-minute run on diamonds. Both stopped early. Both cost 2 to 4 times the five-minute run. Neither gave better answers. The one-hour run's forecasts were identical to the five-minute run's.
 
 ![Every paid Thinking run: what it cost against what it gained](docs/pay_vs_gain.png)
 
-Each dot is one Thinking run. Further right means it cost more than leaving Thinking off on the same table. Above the line means better forecasts than plain. The shaded band is "within 1%, too close to call".
+Each dot is one Thinking run. Further right means it cost more than leaving Thinking off on the same table. Above the line means better forecasts than plain. Dots in the shaded band are within 1% of plain. That is too close to call.
 
 | Table | Thinking run | Cost vs plain | Result vs plain |
 |---|---|---|---|
@@ -34,19 +34,19 @@ Each dot is one Thinking run. Further right means it cost more than leaving Thin
 
 ## What you can do tomorrow
 
-1. Ask for a price first. `tabpfn_client.estimate_cost(...)` is free; `scripts/quote.py` shows how.
-2. Run plain and five-minute Thinking on two different slices of your own data. On a small table that costs about 565,000 credits in all and takes about 12 minutes.
+1. Ask for a price first. `tabpfn_client.estimate_cost(...)` is free. `scripts/quote.py` shows how.
+2. Run plain and five-minute Thinking on two different slices of your own data. On a small table that costs about 565,000 credits and takes about 12 minutes.
 3. Keep Thinking on only if it wins both times by more than the extra credits are worth to you. The calculator on the results page does that sum.
 
 ## The three tables
 
-- **Diamond prices** (about 54,000 stones, guess the selling price). Average miss per stone: $231.15 with Thinking off, $230.33 with five minutes of Thinking, $230.45 with a 15-minute run that stopped at 10 minutes. A second split gave $232.07 against $231.61. Thinking was the closer guess on half the stones, which is a coin flip. Cost: 12,000 credits and 7 seconds for plain, 270,608 credits and 6 minutes for five-minute Thinking. For reference, LightGBM (a free model) missed by about $253.
-- **Snow a week ahead** (NOAA weather stations, winter 2024-25 replay, about 44,000 yes-or-no forecasts per date). Out of every 100 forecasts, plain got 85.5 right on 18 Dec and 84.5 on 15 Jan; five-minute Thinking got 85.4 and 83.9. On the toss-up stations, where there is most to gain, Thinking got fewer right on both dates. Its odds were 1% closer to the truth on the first date and 2% further off on the second (Brier score). Cost: about 160,000 credits for plain, about 570,000 for five-minute Thinking.
-- **Chip yield** (SECOM, 1,567 chips by 590 sensors, spot the faulty ones). One split: five-minute Thinking stopped after two minutes, cost 94,000 credits against 12,000 and ranked faulty chips slightly worse (AUC 0.748 against 0.760).
+- **Diamond prices** (about 54,000 stones). The job is to guess the selling price. The average miss per stone was $231.15 with Thinking off and $230.33 with five minutes of Thinking. A 15-minute run stopped at 10 minutes and missed by $230.45. A second split gave $232.07 against $231.61. Thinking was the closer guess on half the stones. A coin flip would do the same. Plain cost 12,000 credits and took 7 seconds. Five-minute Thinking cost 270,608 credits and took 6 minutes. LightGBM is a free model and missed by about $253.
+- **Snow a week ahead** (NOAA weather stations). We replayed two dates from winter 2024-25 with about 44,000 yes-or-no forecasts each. Out of every 100 forecasts plain got 85.5 right on 18 Dec and 84.5 on 15 Jan. Five-minute Thinking got 85.4 and 83.9. The toss-up stations have the most to gain. Thinking got fewer of them right on both dates. Its odds were 1% closer to the truth on the first date and 2% further off on the second (Brier score). Plain cost about 160,000 credits. Five-minute Thinking cost about 570,000.
+- **Chip yield** (SECOM: 1,567 chips by 590 sensors). The job is to spot the faulty chips. We ran one split. Five-minute Thinking stopped after two minutes and cost 94,000 credits. Plain cost 12,000. Thinking ranked faulty chips slightly worse (AUC 0.748 against 0.760).
 
 ## The price list
 
-Top price per Thinking training run, quoted by the TabPFN service on 12 Dec 2026 and the same at every table size we tried, from 1,253 to 1,000,000 rows. If Thinking stops early you are charged for the time it used. Forecasts from a Thinking model cost about twice plain ones.
+This is the top price per Thinking training run. The TabPFN service quoted it on 12 Dec 2026. It was the same at every table size we tried, from 1,253 to 1,000,000 rows. If Thinking stops early you pay for the time it used. Forecasts from a Thinking model cost about twice plain ones.
 
 | Level | Time limit | Top price (credits) | vs one plain run on a small table |
 |---|---|---|---|
@@ -59,13 +59,13 @@ Top price per Thinking training run, quoted by the TabPFN service on 12 Dec 2026
 
 ## What we did not run, and why
 
-The first plan was every level on six tables. Thinking burned credits faster than planned, a Thinking run can't be cancelled once it starts, and our account had a fixed allowance. So we stopped at three tables and seven Thinking runs, and never tried the two-hour level. Three tables can't speak for every table, which is why the rule ends with a trial on your own data. Every number here comes from a run we paid for.
+The first plan was every level on six tables. Thinking burned credits faster than planned. A Thinking run can't be cancelled once it starts. Our account had a fixed allowance. So we stopped at three tables and seven Thinking runs. We never tried the two-hour level. Three tables can't speak for every table. That is why the rule ends with a trial on your own data. Every number here comes from a run we paid for.
 
-We also don't know why longer runs returned the same answers: the search may settle on the same model, or the service may reuse earlier work.
+We don't know why longer runs returned the same answers. The search may settle on the same model or the service may reuse earlier work.
 
 ## Reproduce
 
-**Free, about a minute, no account needed.** Every forecast from every run is saved in `results/preds/`. This rebuilds every number above and the chart:
+**Free and quick. No account needed.** Every forecast from every run is saved in `results/preds/`. This rebuilds every number above and the chart:
 
 ```
 pip install -r requirements.txt
@@ -107,10 +107,10 @@ The snow scripts reuse the data pipeline from our first entry, [will_it_snow_for
 
 ## Small print
 
-- "Better" and "worse" in percent compare each table's own score with Thinking on and off: average dollar miss for diamonds, Brier score for snow, AUC for chip yield.
-- To separate real differences from luck we re-drew the weather stations 2,000 times for snow and the stones 4,000 times for diamonds. Both snow differences stayed on their side of zero. All three diamond differences straddled zero, so we call them ties.
-- A side check on snow: plain TabPFN-4 trained on data a week old scored about 1% worse than when trained on fresh data, on 5 of 6 dates. LightGBM scored better than plain TabPFN-4 on those snow dates.
-- This is a separate project from our White Christmas entry. There, snow was the subject. Here it is one of three test tables.
+- "Better" and "worse" in percent compare each table's own score with Thinking on and off. Diamonds use the average dollar miss. Snow uses the Brier score. Chip yield uses AUC.
+- To separate real differences from luck we re-drew the snow stations 2,000 times and the diamonds 4,000 times. Both snow differences stayed on their side of zero. All three diamond differences straddled zero. We call them ties.
+- A side check on snow: plain TabPFN-4 trained on week-old data scored about 1% worse than on fresh data. That held on 5 of 6 dates. LightGBM scored better than plain TabPFN-4 on those snow dates.
+- This is a separate project from our White Christmas entry. Snow was the subject there. Here it is one of three test tables.
 
 ## Data
 
