@@ -1,0 +1,271 @@
+{
+ "secom": {
+  "off": {
+   "fit_s": 2.8,
+   "pred_s": 1.8,
+   "fit_credits": 0,
+   "pred_credits": 12000,
+   "auc": 0.7595,
+   "logloss": 0.215
+  },
+  "micro": {
+   "fit_s": 130.0,
+   "pred_s": 16.6,
+   "fit_credits": 80793,
+   "pred_credits": 13243,
+   "auc": 0.7476,
+   "logloss": 0.2196
+  }
+ },
+ "staleness_mean_brier": {
+  "lightgbm": {
+   "0": 0.1046,
+   "7": 0.1126,
+   "14": 0.1078
+  },
+  "tabpfn4_r21": {
+   "0": 0.1146,
+   "7": 0.1158
+  }
+ },
+ "thinking_vs_plain": {
+  "2024-12-18": {
+   "n_forecasts": 44324,
+   "n_stations": 6600,
+   "brier_plain": 0.10152234724773024,
+   "brier_micro": 0.10054541536933155,
+   "micro_minus_plain": -0.0009769318783986827,
+   "micro_minus_plain_ci95": [
+    -0.0013767141989629672,
+    -0.0005558226980111834
+   ],
+   "week_old_minus_fresh": 0.0012690745157078111,
+   "week_old_minus_fresh_ci95": [
+    0.0006735203571870567,
+    0.0018284136377014737
+   ],
+   "called_right_plain": 0.8547513762295822,
+   "called_right_micro": 0.8540745420088439,
+   "tossup_n": 7164,
+   "tossup_called_right_plain": 0.6059463986599665,
+   "tossup_called_right_micro": 0.6018983807928532,
+   "calls_changed": 752,
+   "calls_changed_to_right": 361
+  },
+  "2025-01-15": {
+   "n_forecasts": 44051,
+   "n_stations": 6552,
+   "brier_plain": 0.10258500673256167,
+   "brier_micro": 0.10469373738750395,
+   "micro_minus_plain": 0.002108730654942275,
+   "micro_minus_plain_ci95": [
+    0.001456336572558021,
+    0.002770781029596578
+   ],
+   "week_old_minus_fresh": 0.0027784188665024323,
+   "week_old_minus_fresh_ci95": [
+    0.0022881738965908234,
+    0.0032865467230622637
+   ],
+   "called_right_plain": 0.8445211232435132,
+   "called_right_micro": 0.8393907062268734,
+   "tossup_n": 9673,
+   "tossup_called_right_plain": 0.5631138219787036,
+   "tossup_called_right_micro": 0.5419208105034633,
+   "calls_changed": 1640,
+   "calls_changed_to_right": 707
+  }
+ },
+ "medium_vs_micro_max_abs_diff": 0.0,
+ "snow_cost_table": {
+  "thinking": [
+   {
+    "date": "2024-12-18",
+    "model": "think_micro_r21",
+    "fit_s": 311.1,
+    "pred_s": 50.7,
+    "fit_credits": 247200.0,
+    "pred_credits": 324472.0,
+    "brier": 0.10054541536933101
+   },
+   {
+    "date": "2025-01-15",
+    "model": "think_micro_r21",
+    "fit_s": 311.0,
+    "pred_s": 45.6,
+    "fit_credits": 247200.0,
+    "pred_credits": 321523.0,
+    "brier": 0.10469373738750301
+   },
+   {
+    "date": "2025-01-15",
+    "model": "think_medium_r21",
+    "fit_s": 1155.0,
+    "pred_s": 40.4,
+    "fit_credits": 939508.0,
+    "pred_credits": 321523.0,
+    "brier": 0.10469373738750301
+   }
+  ],
+  "plain": [
+   {
+    "date": "2024-12-18",
+    "model": "tabpfn4_r21",
+    "secs": 17.6,
+    "credits": 162236.0,
+    "brier": 0.10152234724773
+   },
+   {
+    "date": "2025-01-15",
+    "model": "tabpfn4_r21",
+    "secs": 17.3,
+    "credits": 160762.0,
+    "brier": 0.102585006732561
+   }
+  ]
+ },
+ "diamonds": {
+  "runs": [
+   {
+    "table": "diamonds",
+    "effort": "lightgbm",
+    "seed": 0,
+    "n_train": 48940,
+    "n_test": 5000,
+    "mae": 255.2709332079,
+    "rmse": 535.8207012711,
+    "median_abs_err": 87.5015258918,
+    "fit_s": 4.2,
+    "pred_s": null,
+    "quote": null,
+    "fit_credits": null,
+    "pred_credits": null
+   },
+   {
+    "table": "diamonds",
+    "effort": "lightgbm",
+    "seed": 1,
+    "n_train": 48940,
+    "n_test": 5000,
+    "mae": 249.787852426,
+    "rmse": 516.5662051924,
+    "median_abs_err": 89.3479362569,
+    "fit_s": 3.9,
+    "pred_s": null,
+    "quote": null,
+    "fit_credits": null,
+    "pred_credits": null
+   },
+   {
+    "table": "diamonds",
+    "effort": "off",
+    "seed": 0,
+    "n_train": 48940,
+    "n_test": 5000,
+    "mae": 231.1471189381,
+    "rmse": 485.1257289502,
+    "median_abs_err": 77.3055521517,
+    "fit_s": 4.0,
+    "pred_s": 3.5,
+    "quote": 12000.0,
+    "fit_credits": 0.0,
+    "pred_credits": 12000.0
+   },
+   {
+    "table": "diamonds",
+    "effort": "off",
+    "seed": 1,
+    "n_train": 48940,
+    "n_test": 5000,
+    "mae": 232.0686127049,
+    "rmse": 473.5084847199,
+    "median_abs_err": 81.7621250035,
+    "fit_s": 3.4,
+    "pred_s": 2.9,
+    "quote": 12000.0,
+    "fit_credits": 0.0,
+    "pred_credits": 12000.0
+   },
+   {
+    "table": "diamonds",
+    "effort": "micro",
+    "seed": 0,
+    "n_train": 48940,
+    "n_test": 5000,
+    "mae": 230.3309247086,
+    "rmse": 485.5735955388,
+    "median_abs_err": 76.3038887024,
+    "fit_s": 310.9,
+    "pred_s": 40.8,
+    "quote": 270608.0,
+    "fit_credits": 247200.0,
+    "pred_credits": 23408.0
+   },
+   {
+    "table": "diamonds",
+    "effort": "micro",
+    "seed": 1,
+    "n_train": 48940,
+    "n_test": 5000,
+    "mae": 231.6066049076,
+    "rmse": 473.2958800599,
+    "median_abs_err": 80.010309967,
+    "fit_s": 311.3,
+    "pred_s": 41.1,
+    "quote": 270608.0,
+    "fit_credits": 247200.0,
+    "pred_credits": 23408.0
+   },
+   {
+    "table": "diamonds",
+    "effort": "mini",
+    "seed": 0,
+    "n_train": 48940,
+    "n_test": 5000,
+    "mae": 230.4451592701,
+    "rmse": 485.4862367792,
+    "median_abs_err": 76.1431878967,
+    "fit_s": 612.3,
+    "pred_s": 39.8,
+    "quote": 765008.0,
+    "fit_credits": 479527.0,
+    "pred_credits": 23408.0
+   }
+  ],
+  "thinking_vs_plain": [
+   {
+    "effort": "micro",
+    "seed": 0,
+    "thinking_minus_plain_dollars": -0.816194229540267,
+    "ci95": [
+     -1.7380441794561161,
+     0.15480490433676494
+    ],
+    "share_of_stones_thinking_closer": 0.5032,
+    "extra_credits_per_stone": 51.7216
+   },
+   {
+    "effort": "micro",
+    "seed": 1,
+    "thinking_minus_plain_dollars": -0.46200779731658487,
+    "ci95": [
+     -1.4056768558182187,
+     0.4662464881038993
+    ],
+    "share_of_stones_thinking_closer": 0.4974,
+    "extra_credits_per_stone": 51.7216
+   },
+   {
+    "effort": "mini",
+    "seed": 0,
+    "thinking_minus_plain_dollars": -0.701959668048913,
+    "ci95": [
+     -1.5721395159917602,
+     0.16118582517337687
+    ],
+    "share_of_stones_thinking_closer": 0.5016,
+    "extra_credits_per_stone": 98.187
+   }
+  ]
+ }
+}

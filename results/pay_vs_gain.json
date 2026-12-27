@@ -1,0 +1,44 @@
+[
+ {
+  "table": "Chip yield",
+  "label": "5 min",
+  "cost": 7.836333333333333,
+  "gain": -1.5668202764976842
+ },
+ {
+  "table": "Snow",
+  "label": "5 min (18 Dec)",
+  "cost": 3.523706205774304,
+  "gain": 0.9622825957866499
+ },
+ {
+  "table": "Snow",
+  "label": "5 min (15 Jan)",
+  "cost": 3.5376705937970416,
+  "gain": -2.055593426473583
+ },
+ {
+  "table": "Snow",
+  "label": "1 hour, stopped at 19 min (15 Jan)",
+  "cost": 7.844086289048407,
+  "gain": -2.055593426473583
+ },
+ {
+  "table": "Diamond prices",
+  "label": "5 min (split A)",
+  "cost": 22.550666666666668,
+  "gain": 0.35310594970421205
+ },
+ {
+  "table": "Diamond prices",
+  "label": "5 min (split B)",
+  "cost": 22.550666666666668,
+  "gain": 0.19908241443411356
+ },
+ {
+  "table": "Diamond prices",
+  "label": "15 min, stopped at 10 (split A)",
+  "cost": 41.91125,
+  "gain": 0.3036852335749235
+ }
+]
